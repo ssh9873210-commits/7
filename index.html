@@ -101,7 +101,7 @@ kbd{font-family:var(--f-num);font-size:9px;background:var(--panel2);border:2px s
 .best{font-size:16px;color:var(--muted)} .best b{font-family:var(--f-num);font-size:11px;color:var(--volt);font-weight:400}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 12px;padding-top:10px}
-.pickfoot{display:flex;justify-content:flex-end}
+.pickfoot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .credit{font-family:var(--f-num);font-size:9px;color:var(--muted);letter-spacing:.12em;align-self:flex-start;cursor:default}
 #adminBox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
@@ -170,6 +170,24 @@ kbd{font-family:var(--f-num);font-size:9px;background:var(--panel2);border:2px s
 .concept .icon{width:40px;height:40px;border-width:2px}
 .concept .icon img{width:30px;height:30px;object-fit:contain}
 .concept div{min-width:0;font-size:15px;line-height:1.35} .concept b{font-family:var(--f-disp);font-weight:400;color:var(--ink);font-size:17px}
+.book{display:flex;flex-direction:column;gap:8px;max-height:min(60vh,560px);overflow-y:auto;padding-right:4px}
+.brow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;background:var(--panel2);border:2px solid var(--line);padding:8px}
+.brow.ready{border-color:var(--volt);box-shadow:0 0 0 2px rgba(255,210,63,.25)}
+.brow.done{border-color:#5a7a3a}
+.bi{display:flex;align-items:center;gap:6px;min-width:0}
+.bi .icon{width:40px;height:40px;border-width:2px}
+.bi .icon img{width:30px;height:30px}
+.bi div{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.bi b{font-family:var(--f-disp);font-weight:400;font-size:16px;color:var(--ink)}
+.bi small{font-size:13px;color:var(--muted)}
+.bi.ok small{color:var(--green)}
+.bi.ok small::before{content:'✔ '}
+.bop{font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.bop.to{color:var(--volt)}
+.bi.res b{color:var(--volt)}
+.bst{margin-left:auto;font-size:14px;padding:2px 8px;border:2px solid var(--shadow);color:#1a1206;background:var(--muted)}
+.brow.ready .bst{background:var(--volt)} .brow.done .bst{background:var(--green)}
+.bkind{font-size:13px;color:var(--cyan)}
 .dexlist{display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){.card.evo,#banner,#intro,.lvrow .pp i.nx{animation:none}.card:hover{transform:none}}
 </style>
@@ -187,6 +205,7 @@ kbd{font-family:var(--f-num);font-size:9px;background:var(--panel2);border:2px s
       <button id="btnAdminP" class="ico" hidden aria-label="관리자 패널">GM</button>
       <button id="btnSpeed" class="ico" hidden aria-label="배속 전환">1x</button>
       <button id="btnMute" class="ico" aria-label="소리 켜기/끄기">♪</button>
+      <button id="btnBook" class="ico" aria-label="조합표" title="조합표 (B)">B</button>
       <button id="btnPause" class="ico" aria-label="일시정지">II</button>
     </div>
   </div>
@@ -206,10 +225,10 @@ kbd{font-family:var(--f-num);font-size:9px;background:var(--panel2);border:2px s
       <span><kbd>WASD</kbd><kbd>↑↓←→</kbd>이동</span>
       <span>모바일: 화면을 끌어서 이동</span>
       <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>카드 선택</span>
-      <span><kbd>R</kbd>카드 새로고침</span><span><kbd>P</kbd>일시정지</span><span><kbd>M</kbd>소리</span>
+      <span><kbd>R</kbd>카드 새로고침</span><span><kbd>B</kbd>조합표</span><span><kbd>P</kbd>일시정지</span><span><kbd>M</kbd>소리</span>
     </div>
     <div class="best">최고 점수 <b id="bestTxt">0</b><span id="bestHWrap" hidden> · 하드 <b id="bestHTxt">0</b></span></div>
-    <div class="btns"><button class="btn" id="btnStart">일반 모드</button><button class="btn hard" id="btnHard" disabled>하드 모드 · 일반 클리어 시 열림</button></div>
+    <div class="btns"><button class="btn" id="btnStart">일반 모드</button><button class="btn hard" id="btnHard" disabled>하드 모드 · 일반 클리어 시 열림</button><button class="btn sub" id="btnBookT">조합표 보기</button></div>
     <div class="credit" id="credit">MADE BY SSH</div>
     <div id="adminBox" hidden><label for="adminPin">관리자 PIN</label><input id="adminPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn sub" id="btnAdmin">확인</button><span id="adminMsg"></span></div>
   </div>
@@ -219,7 +238,7 @@ kbd{font-family:var(--f-num);font-size:9px;background:var(--panel2);border:2px s
   <div class="panel wide">
     <div><h2 id="pickTitle">레벨 업!</h2><p id="pickSub" class="muted"></p></div>
     <div id="cards" class="cards"></div>
-    <div class="pickfoot"><button class="btn sub" id="btnReroll" hidden>카드 새로고침</button></div>
+    <div class="pickfoot"><button class="btn sub" id="btnReroll" hidden>카드 새로고침</button><button class="btn sub" id="btnBookK">조합표</button></div>
   </div>
 </section>
 
@@ -246,7 +265,15 @@ kbd{font-family:var(--f-num);font-size:9px;background:var(--panel2);border:2px s
   <div class="panel">
     <h2>일시정지</h2>
     <p class="muted">잠깐 쉬어 가요. 회로는 그대로 기다리고 있어요.</p>
-    <div class="btns"><button class="btn" id="btnResume">계속하기</button><button class="btn sub" id="btnQuit">처음으로</button></div>
+    <div class="btns"><button class="btn" id="btnResume">계속하기</button><button class="btn sub" id="btnBookP">조합표</button><button class="btn sub" id="btnQuit">처음으로</button></div>
+  </div>
+</section>
+
+<section id="scrBook" class="screen" hidden>
+  <div class="panel wide">
+    <div><h2>진화 조합표</h2><p class="muted" id="bookSub">무기는 <b>MAX(Lv 3)</b>, 패시브는 <b>Lv 3</b>까지 올려야 재료가 돼요. 재료가 모두 갖춰지면 레벨 업 카드에 진화 카드가 나와요.</p></div>
+    <div id="bookBody" class="book"></div>
+    <div class="btns"><button class="btn" id="btnBookClose">돌아가기</button></div>
   </div>
 </section>
 
@@ -801,7 +828,7 @@ function nextIntro(){const t=introQ.shift();const el=$('#intro');if(!t){introBus
   if(state==='play')sfx('alert');setTimeout(nextIntro,4200);}
 
 /* ---------- screens & choices ---------- */
-const scr=['#scrTitle','#scrPick','#scrPause','#scrOver','#scrRoul','#scrAdmin'];
+const scr=['#scrTitle','#scrPick','#scrPause','#scrOver','#scrRoul','#scrAdmin','#scrBook'];
 const BUFFS=[{k:'area',name:'공격 범위',amt:'+10%'},{k:'atk',name:'공격 속도',amt:'+8%'},{k:'move',name:'이동 속도',amt:'+6%'},{k:'might',name:'공격력',amt:'+8%'},
   {k:'cd',name:'쿨타임',amt:'-5%'},{k:'hp',name:'최대 체력',amt:'+15'},{k:'armor',name:'방어력',amt:'+1'},{k:'xp',name:'경험치 획득',amt:'+10%'}];
 function renderBuffs(){const list=BUFFS.filter(b=>bf[b.k]>0);$('#bRow').hidden=!list.length;$('#bSlots').innerHTML=list.map(b=>`<span class="bp" title="${b.name}"><img class="px" src="${ICON['b_'+b.k]}" alt="${b.name}">x${bf[b.k]}</span>`).join('');}
@@ -959,6 +986,33 @@ $('#adminBody').addEventListener('click',e=>{const b=e.target.closest('.abtn');i
   else if(a==='e'){spawnEnemy(id,Math.random()*TAU,ET[id].boss?300:220);closeAdmin();return;}
   else if(id==='lv'){xp=0;level++;pending++;}else if(id==='heal')player.hp=S.maxHp;else if(id==='chest')chestPend++;else if(id==='chip')chipPend++;else if(id==='god')god=!god;
   recalc();renderSlots();renderAdmin();});
+
+/* ---------- recipe book ---------- */
+const BKP={ohm:[['p','current'],['p','voltage'],['p','resist']],semi:[['p','conductor'],['p','insulator']],emforce:[['w','friction'],['p','magfield']],chargedX:[['w','charged'],['p','electroscope']],
+  energyCannon:[['w','cannon'],['p','power']],coilCurrent:[['w','coil'],['p','current']],lorentz:[['e','coilCurrent'],['p','magfield']],chainLaser:[['w','series'],['w','parallel']],
+  superRing:[['w','coil'],['p','conductor']],motorSaw:[['w','coil'],['p','motor']],lightningRod:[['w','rod'],['p','electroscope']],neodymium:[['w','magnet'],['p','power']]};
+let bookFrom=null,bookState=null;
+function bookPart(t,id,live){let d,img,req,ok=false,has=false;
+  if(t==='p'){d=PD[id];img=ICON[id];req='패시브 Lv 3';has=pslots.includes(id);ok=has&&plv[id]>=3;}
+  else if(id==='charged'){d=CHG;img=ICON.chargedX;req='무기 MAX · (+)/(−) 모두 가능';ok=wMax('chargedN')||wMax('chargedP');has=hasW('chargedN')||hasW('chargedP');}
+  else{d=WD[id];img=ICON[id];req=t==='e'?'진화 무기 보유':'무기 MAX';has=hasW(id);ok=t==='e'?has:wMax(id);}
+  if(live&&has&&!ok)req+=t==='p'?' (지금 Lv '+plv[id]+')':' (지금 Lv '+weapons.find(w=>id==='charged'?w.id==='chargedN'||w.id==='chargedP':w.id===id).lv+')';
+  return `<div class="bi${live&&ok?' ok':''}"><span class="icon" style="--c:${d.col}"><img class="px" src="${img}" alt=""></span><div><b>${d.name}</b><small>${req}</small></div></div>`;}
+function renderBook(){const live=bookFrom!=='#scrTitle';
+  $('#bookBody').innerHTML=EVOS.map(ev=>{const d=ev.passive?PD[ev.to]:WD[ev.to];
+    const done=live&&(ev.passive?pslots.includes(ev.to):hasW(ev.to)),ready=live&&!done&&ev.ok();
+    const st=!live?'':done?'<span class="bst">획득</span>':ready?'<span class="bst">진화 가능!</span>':'';
+    return `<div class="brow${ready?' ready':done?' done':''}">${BKP[ev.to].map(([t,id])=>bookPart(t,id,live)).join('<span class="bop">+</span>')}<span class="bop to">→</span><div class="bi res"><span class="icon" style="--c:${d.col}"><img class="px" src="${ICON[ev.to]}" alt=""></span><div><b>${d.name}</b><small class="bkind">${ev.passive?'패시브 진화':'무기 진화'} · ${d.desc}</small></div></div>${st}</div>`;}).join('');}
+function openBook(){if(!$('#scrBook').hidden)return;
+  const cur=scr.find(id=>!$(id).hidden)||null;
+  if(state==='play'){state='pause';bookFrom='#play';bookState='play';}
+  else if(cur){bookFrom=cur;bookState=null;}else return;
+  renderBook();show('#scrBook');sfx('click');$('#btnBookClose').focus({preventScroll:true});}
+function closeBook(){if($('#scrBook').hidden)return;sfx('click');
+  if(bookState==='play'){state='play';show(null);if(AU.ctx)AU.next=AU.ctx.currentTime+.05;}
+  else show(bookFrom);
+  bookFrom=null;bookState=null;}
+$('#btnBook').onclick=openBook;$('#btnBookT').onclick=openBook;$('#btnBookP').onclick=openBook;$('#btnBookK').onclick=openBook;$('#btnBookClose').onclick=closeBook;
 $('#btnAdminP').onclick=openAdmin;
 $('#btnAdminClose').onclick=closeAdmin;
 
@@ -966,6 +1020,8 @@ window.addEventListener('keydown',e=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
   keys.add(e.code);
   if(e.code==='KeyM')toggleMute();
+  if(!$('#scrBook').hidden){if(['KeyB','KeyP','Escape'].includes(e.code))closeBook();return;}
+  if(e.code==='KeyB'){if(state!=='over')openBook();return;}
   if(e.code==='KeyP'||e.code==='Escape'){if(!$('#scrAdmin').hidden)closeAdmin();else if(state==='play')pause();else if(state==='pause')resume();}
   if(e.code==='KeyR')doReroll();
   if(e.code==='KeyF')toggleSpeed();
